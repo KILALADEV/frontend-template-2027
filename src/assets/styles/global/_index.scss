@@ -1,0 +1,7 @@
+// 変数 / 関数 / mixin の集約ポイント。
+// vite.config.ts の additionalData により、全 .scss へ `as g` で自動注入される。
+// ここには CSS を出力する記述を入れないこと（全ファイルに重複出力されるため）。
+@forward "variables";
+@forward "functions";
+@forward "mixins";
+@forward "flexbox";

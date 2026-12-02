@@ -1,0 +1,21 @@
+// 読み込み順が詳細度の前提になるため、この並びは変えないこと。
+// 変数 / mixin を使うファイルでは、各ファイルの先頭に
+// `@use 'assets/styles/global' as g;` を書く（vite.config.ts の loadPaths により
+// どの階層からでも同じ書き方で解決できる）。
+
+// Foundation: リセットと全体のベース
+@use "foundation/reset";
+@use "foundation/base";
+
+// Layout: ページ骨格（l- 接頭辞）
+@use "layout/container";
+@use "layout/main";
+@use "layout/header";
+@use "layout/footer";
+
+// Components: 再利用パーツ（c- 接頭辞）。ファイルを追加したらここに 1 行足す
+@use "components/button";
+@use "components/title";
+
+// Pages: ページ固有（p- 接頭辞）
+// @use "pages/top";

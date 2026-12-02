@@ -1,0 +1,23 @@
+@use "assets/styles/global" as g;
+
+.c-title {
+  margin-bottom: g.rem(32);
+  font-size: g.rem(32);
+  font-weight: 700;
+  text-align: center;
+
+  @include g.mq {
+    font-size: g.rem(48);
+  }
+}
+
+.c-heading {
+  margin-bottom: g.rem(32);
+  font-size: g.rem(24);
+  font-weight: 700;
+  text-align: center;
+
+  @include g.mq {
+    font-size: g.rem(32);
+  }
+}

@@ -1,0 +1,69 @@
+---
+import "../assets/styles/common.scss";
+import type { SiteMeta } from "../types/site";
+
+interface Props extends SiteMeta {
+  pageScript?: string;
+}
+
+const {
+  title,
+  description,
+  ogTitle = title,
+  ogType = "website",
+  ogImage = "/images/og-default.jpg",
+  ogUrl,
+  twitterCard = "summary_large_image",
+  noindex = false,
+  canonical,
+  pageScript,
+} = Astro.props;
+
+const siteBase = Astro.site ?? Astro.url;
+const canonicalURL = new URL(canonical ?? Astro.url.pathname, siteBase);
+const resolvedOgUrl = ogUrl ? new URL(ogUrl, siteBase) : canonicalURL;
+const ogImageURL = new URL(ogImage, siteBase);
+
+const getScriptSrc = (name: string) =>
+  import.meta.env.DEV ? `/src/assets/scripts/${name}.ts` : `/assets/js/${name}.js`;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Canonical & Robots -->
+<link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={ogType} />
+<meta property="og:url" content={resolvedOgUrl} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageURL} />
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content={twitterCard} />
+<meta name="twitter:url" content={resolvedOgUrl} />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageURL} />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Zen+Old+Mincho&display=swap"
+  rel="stylesheet"
+/>
+
+<script type="module" src={getScriptSrc("common")}></script>
+{pageScript && <script type="module" src={getScriptSrc(pageScript)} />}

@@ -1,0 +1,156 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: clip;
+  line-height: 1.6;
+  line-break: strict;
+  text-rendering: optimizespeed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// アンカーリンク遷移時に固定ヘッダーと被らないよう余白を確保
+:target {
+  scroll-margin-top: var(--header-height, 80px);
+}
+
+// Media & Replaced Elements
+img,
+picture,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+iframe {
+  border: 0;
+}
+
+// Typography
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: anywhere;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  text-wrap: balance;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+// Interactive & Links
+a {
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+button,
+summary {
+  padding: 0;
+  color: inherit;
+  touch-action: manipulation;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+// Forms (iOS Safari 自動ズーム防止: 16px未満のフォントサイズを回避)
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  font-size: max(16px, 1em);
+  touch-action: manipulation;
+}
+
+textarea {
+  resize: vertical;
+}
+
+// Tables
+table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+}
+
+// Native Hidden State
+[hidden] {
+  display: none !important;
+}
+
+// Keyboard Focus Accessibility
+:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}

@@ -1,0 +1,22 @@
+@use "assets/styles/global" as g;
+
+.l-footer {
+  padding-block: g.rem(48);
+  margin-top: g.rem(96);
+  background-color: var(--color-bg-subtle);
+  border-top: 1px solid var(--color-border);
+
+  &__inner {
+    @include g.flex-center($dir: column, $gap: g.rem(8));
+  }
+
+  &__logo {
+    font-size: g.rem(16);
+    font-weight: 700;
+  }
+
+  &__copyright {
+    font-size: g.rem(12);
+    color: var(--color-text-muted);
+  }
+}

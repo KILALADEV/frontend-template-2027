@@ -1,0 +1,71 @@
+@use "assets/styles/global" as g;
+
+// --------------------------------------------------------------------------
+// 1. Accessibility (WCAG Screen Reader Only)
+// --------------------------------------------------------------------------
+.u-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  clip-path: inset(50%) !important;
+}
+
+// --------------------------------------------------------------------------
+// 2. Responsive Visibility
+// --------------------------------------------------------------------------
+.u-visible-sp {
+  @include g.mq {
+    display: none !important;
+  }
+}
+
+.u-visible-pc {
+  @include g.mq-down {
+    display: none !important;
+  }
+}
+
+// --------------------------------------------------------------------------
+// 3. Typography & Text Behavior
+// --------------------------------------------------------------------------
+.u-text-center {
+  text-align: center !important;
+}
+
+.u-text-left {
+  text-align: left !important;
+}
+
+.u-text-right {
+  text-align: right !important;
+}
+
+.u-word-keep {
+  word-break: keep-all !important;
+  overflow-wrap: anywhere !important;
+}
+
+.u-truncate {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+// --------------------------------------------------------------------------
+// 4. Layout Helpers
+// --------------------------------------------------------------------------
+
+.u-sr-focusable:focus-visible {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  clip-path: none !important;
+}

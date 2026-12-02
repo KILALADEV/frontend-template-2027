@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import logoImg from "../assets/images/common/logo.png";
+import { GLOBAL_NAV_ITEMS } from "../constants/navigation";
+import type { NavItem } from "../types/site";
+
+export interface Props {
+  navItems?: readonly NavItem[];
+  currentPath?: string;
+  siteName?: string;
+}
+
+const { navItems = GLOBAL_NAV_ITEMS, currentPath = Astro.url.pathname, siteName = "SITE NAME" } = Astro.props;
+---
+
+<header class="l-header" data-header>
+  <div class="l-header__inner">
+    <a class="l-header__logo" href="/" aria-label={siteName}>
+      <Image
+        src={logoImg}
+        alt={siteName}
+        widths={[1422, 2844]}
+        sizes="1422px"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </a>
+
+    <nav class="l-header__nav" id="global-nav" aria-label="メインメニュー">
+      <ul class="l-header__list">
+        {
+          navItems.map((item) => {
+            const isCurrent = item.href === currentPath;
+            const ariaLabel = item.isExternal ? `${item.label}（新しいタブで開きます）` : item.label;
+
+            return (
+              <li class="l-header__item">
+                <a
+                  class="l-header__link"
+                  href={item.href}
+                  aria-label={ariaLabel}
+                  aria-current={isCurrent ? "page" : undefined}
+                  target={item.isExternal ? "_blank" : undefined}
+                  rel={item.isExternal ? "noopener noreferrer" : undefined}
+                >
+                  {item.label}
+                  {item.isExternal && <span class="u-visually-hidden">（新しいタブで開きます）</span>}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <button
+      class="l-header__toggle"
+      type="button"
+      aria-controls="global-nav"
+      aria-expanded="false"
+      aria-label="メニューを開閉する"
+      data-nav-toggle
+    >
+      <span class="l-header__toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <div class="l-header__overlay" data-overlay-toggle aria-hidden="true"></div>
+  </div>
+</header>

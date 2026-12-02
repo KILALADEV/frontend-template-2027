@@ -1,0 +1,8 @@
+@use "assets/styles/global" as g;
+
+.l-container {
+  width: 100%;
+  max-width: calc(g.$container-max + g.$container-padding * 2);
+  padding-inline: g.$container-padding;
+  margin-inline: auto;
+}

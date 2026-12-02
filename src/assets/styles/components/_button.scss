@@ -1,0 +1,42 @@
+@use "assets/styles/global" as g;
+
+.c-button {
+  @include g.flex-center($gap: g.rem(8));
+
+  min-height: g.rem(44);
+  padding: g.rem(12) g.rem(24);
+  font-size: g.rem(16);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  border-radius: g.rem(8);
+  transition: var(--duration) var(--ease-out);
+
+  &:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &--primary {
+    color: var(--color-white);
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+
+    @include g.hover {
+      color: var(--color-primary);
+      background-color: var(--color-white);
+    }
+  }
+
+  &--secondary {
+    color: var(--color-primary);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-primary);
+
+    @include g.hover {
+      color: var(--color-white);
+      background-color: var(--color-primary);
+    }
+  }
+}

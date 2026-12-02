@@ -1,0 +1,9 @@
+@use "assets/styles/global" as g;
+
+.p-section {
+  padding: g.rem(48) 0;
+}
+
+.p-section__components {
+  @include g.flex-center($gap: g.rem(24), $sp-wrap: wrap);
+}

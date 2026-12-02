@@ -1,0 +1,500 @@
+// ==========================================================================
+// Responsive Flexbox Mixins System (PC + SP Full Coverage, Zero Duplicate CSS)
+// ==========================================================================
+@use "sass:math";
+@use "sass:map";
+@use "sass:meta";
+@use "mixins" as g;
+
+// --------------------------------------------------------------------------
+// Internal Helpers
+// --------------------------------------------------------------------------
+@function _map-align($value) {
+  $map: (
+    "start": flex-start,
+    "end": flex-end,
+    "center": center,
+    "between": space-between,
+    "around": space-around,
+    "evenly": space-evenly,
+    "stretch": stretch,
+    "baseline": baseline,
+  );
+
+  @if map.has-key($map, $value) {
+    @return map.get($map, $value);
+  }
+
+  @return $value;
+}
+
+@function _to-rem($value) {
+  @if meta.type-of($value) == "number" and math.is-unitless($value) and $value != 0 {
+    @return #{math.div($value, 16)}rem;
+  }
+
+  @return $value;
+}
+
+// --------------------------------------------------------------------------
+// 1. Core Responsive Flex Container (1 dòng duy nhất cho cả PC & SP)
+// --------------------------------------------------------------------------
+@mixin flex(
+  // PC Props
+  $justify: null,
+  $align: null,
+  $align-content: null,
+  $dir: null,
+  $wrap: null,
+  $gap: null,
+  $row-gap: null,
+  $col-gap: null,
+  // SP Props
+  $sp-justify: null,
+  $sp-align: null,
+  $sp-align-content: null,
+  $sp-dir: null,
+  $sp-wrap: null,
+  $sp-gap: null,
+  $sp-row-gap: null,
+  $sp-col-gap: null,
+  // Flags
+  $inline: false,
+  $sp-inline: null,
+  $display: true
+) {
+  @if $display {
+    @if $inline {
+      display: inline-flex;
+    } @else {
+      display: flex;
+    }
+  }
+
+  @if $dir {
+    flex-direction: $dir;
+  }
+
+  @if $wrap {
+    flex-wrap: $wrap;
+  }
+
+  @if $justify {
+    justify-content: _map-align($justify);
+  }
+
+  @if $align {
+    align-items: _map-align($align);
+  }
+
+  @if $align-content {
+    align-content: _map-align($align-content);
+  }
+
+  @if $gap {
+    gap: _to-rem($gap);
+  }
+
+  @if $row-gap {
+    row-gap: _to-rem($row-gap);
+  }
+
+  @if $col-gap {
+    column-gap: _to-rem($col-gap);
+  }
+
+  @if $sp-inline or
+    $sp-dir or
+    $sp-wrap or
+    $sp-justify or
+    $sp-align or
+    $sp-align-content or
+    $sp-gap or
+    $sp-row-gap or
+    $sp-col-gap
+  {
+    @include g.mq-down {
+      @if $sp-inline {
+        display: inline-flex;
+      }
+
+      @if $sp-dir {
+        flex-direction: $sp-dir;
+      }
+
+      @if $sp-wrap {
+        flex-wrap: $sp-wrap;
+      }
+
+      @if $sp-justify {
+        justify-content: _map-align($sp-justify);
+      }
+
+      @if $sp-align {
+        align-items: _map-align($sp-align);
+      }
+
+      @if $sp-align-content {
+        align-content: _map-align($sp-align-content);
+      }
+
+      @if $sp-gap {
+        gap: _to-rem($sp-gap);
+      }
+
+      @if $sp-row-gap {
+        row-gap: _to-rem($sp-row-gap);
+      }
+
+      @if $sp-col-gap {
+        column-gap: _to-rem($sp-col-gap);
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 2. High-Frequency Presets (Hỗ trợ đầy đủ PC + SP)
+// --------------------------------------------------------------------------
+@mixin flex-center(
+  $dir: null,
+  $wrap: null,
+  $gap: null,
+  $row-gap: null,
+  $col-gap: null,
+  $sp-dir: null,
+  $sp-wrap: null,
+  $sp-justify: null,
+  $sp-align: null,
+  $sp-gap: null,
+  $sp-row-gap: null,
+  $sp-col-gap: null,
+  $inline: false,
+  $sp-inline: null
+) {
+  @include flex(
+    $justify: center,
+    $align: center,
+    $dir: $dir,
+    $wrap: $wrap,
+    $gap: $gap,
+    $row-gap: $row-gap,
+    $col-gap: $col-gap,
+    $sp-dir: $sp-dir,
+    $sp-wrap: $sp-wrap,
+    $sp-justify: $sp-justify,
+    $sp-align: $sp-align,
+    $sp-gap: $sp-gap,
+    $sp-row-gap: $sp-row-gap,
+    $sp-col-gap: $sp-col-gap,
+    $inline: $inline,
+    $sp-inline: $sp-inline
+  );
+}
+
+@mixin flex-between(
+  $align: center,
+  $dir: null,
+  $wrap: null,
+  $gap: null,
+  $row-gap: null,
+  $col-gap: null,
+  $sp-dir: null,
+  $sp-wrap: null,
+  $sp-justify: null,
+  $sp-align: null,
+  $sp-gap: null,
+  $sp-row-gap: null,
+  $sp-col-gap: null
+) {
+  @include flex(
+    $justify: space-between,
+    $align: $align,
+    $dir: $dir,
+    $wrap: $wrap,
+    $gap: $gap,
+    $row-gap: $row-gap,
+    $col-gap: $col-gap,
+    $sp-dir: $sp-dir,
+    $sp-wrap: $sp-wrap,
+    $sp-justify: $sp-justify,
+    $sp-align: $sp-align,
+    $sp-gap: $sp-gap,
+    $sp-row-gap: $sp-row-gap,
+    $sp-col-gap: $sp-col-gap
+  );
+}
+
+@mixin flex-col(
+  $justify: null,
+  $align: stretch,
+  $wrap: null,
+  $gap: null,
+  $row-gap: null,
+  $col-gap: null,
+  $sp-dir: null,
+  $sp-wrap: null,
+  $sp-justify: null,
+  $sp-align: null,
+  $sp-gap: null,
+  $sp-row-gap: null,
+  $sp-col-gap: null,
+  $inline: false
+) {
+  @include flex(
+    $justify: $justify,
+    $align: $align,
+    $dir: column,
+    $wrap: $wrap,
+    $gap: $gap,
+    $row-gap: $row-gap,
+    $col-gap: $col-gap,
+    $sp-dir: $sp-dir,
+    $sp-wrap: $sp-wrap,
+    $sp-justify: $sp-justify,
+    $sp-align: $sp-align,
+    $sp-gap: $sp-gap,
+    $sp-row-gap: $sp-row-gap,
+    $sp-col-gap: $sp-col-gap,
+    $inline: $inline
+  );
+}
+
+// --------------------------------------------------------------------------
+// 3. Responsive Flex Grid & Split (Tự chia cột PC & tự đổi số cột trên SP)
+// --------------------------------------------------------------------------
+@mixin flex-grid(
+  $cols,
+  $gap-x: 0,
+  $gap-y: $gap-x,
+  $align: stretch,
+  $justify: flex-start,
+  $sp-cols: null,
+  $sp-gap-x: $gap-x,
+  $sp-gap-y: $gap-y,
+  $sp-align: null,
+  $sp-justify: null
+) {
+  $gx: _to-rem($gap-x);
+  $gy: _to-rem($gap-y);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: if(sass($gy == $gx): $gx; else: #{$gy} #{$gx});
+  align-items: _map-align($align);
+  justify-content: _map-align($justify);
+
+  > * {
+    @if $gx == 0 {
+      width: math.percentage(math.div(1, $cols));
+    } @else {
+      width: calc((100% - #{$gx * ($cols - 1)}) / #{$cols});
+    }
+  }
+
+  @if $sp-cols or $sp-align or $sp-justify {
+    $sp-gx: _to-rem($sp-gap-x);
+    $sp-gy: _to-rem($sp-gap-y);
+
+    @include g.mq-down {
+      @if $sp-align {
+        align-items: _map-align($sp-align);
+      }
+
+      @if $sp-justify {
+        justify-content: _map-align($sp-justify);
+      }
+
+      @if $sp-cols {
+        gap: if(sass($sp-gy == $sp-gx): $sp-gx; else: #{$sp-gy} #{$sp-gx});
+
+        > * {
+          @if $sp-gx == 0 {
+            width: math.percentage(math.div(1, $sp-cols));
+          } @else {
+            width: calc((100% - #{$sp-gx * ($sp-cols - 1)}) / #{$sp-cols});
+          }
+        }
+      }
+    }
+  }
+}
+
+@mixin flex-split(
+  $first-width,
+  $gap: 0,
+  $align: stretch,
+  $reverse: false,
+  $sp-stack: true,
+  $sp-reverse: false,
+  $sp-gap: $gap,
+  $sp-align: null
+) {
+  $g: _to-rem($gap);
+  $second-width: 100% - $first-width;
+
+  display: flex;
+  flex-flow: if(sass($reverse): row-reverse; else: row) wrap;
+  align-items: _map-align($align);
+
+  @if $g != 0 {
+    gap: $g;
+  }
+
+  > :first-child {
+    width: if(sass($g == 0): $first-width; else: calc(#{$first-width} - (#{$g} / 2)));
+  }
+
+  > :last-child {
+    width: if(sass($g == 0): $second-width; else: calc(#{$second-width} - (#{$g} / 2)));
+  }
+
+  @if $sp-stack or $sp-reverse or $sp-align {
+    $sp-g: _to-rem($sp-gap);
+
+    @include g.mq-down {
+      @if $sp-align {
+        align-items: _map-align($sp-align);
+      }
+
+      @if $sp-stack {
+        flex-direction: if(sass($sp-reverse): column-reverse; else: column);
+        gap: $sp-g;
+
+        > :first-child,
+        > :last-child {
+          width: 100%;
+        }
+      } @else if $sp-reverse {
+        flex-direction: row-reverse;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 4. Flex Child / Item Helpers (Hỗ trợ đầy đủ override trên SP)
+// --------------------------------------------------------------------------
+@mixin flex-item(
+  $grow: null,
+  $shrink: null,
+  $basis: null,
+  $align-self: null,
+  $order: null,
+  $sp-grow: null,
+  $sp-shrink: null,
+  $sp-basis: null,
+  $sp-align-self: null,
+  $sp-order: null
+) {
+  @if $order {
+    order: $order;
+  }
+
+  @if $grow {
+    flex-grow: $grow;
+  }
+
+  @if $shrink {
+    flex-shrink: $shrink;
+  }
+
+  @if $basis {
+    flex-basis: _to-rem($basis);
+  }
+
+  @if $align-self {
+    align-self: _map-align($align-self);
+  }
+
+  @if $sp-order or $sp-grow or $sp-shrink or $sp-basis or $sp-align-self {
+    @include g.mq-down {
+      @if $sp-order {
+        order: $sp-order;
+      }
+
+      @if $sp-grow {
+        flex-grow: $sp-grow;
+      }
+
+      @if $sp-shrink {
+        flex-shrink: $sp-shrink;
+      }
+
+      @if $sp-basis {
+        flex-basis: _to-rem($sp-basis);
+      }
+
+      @if $sp-align-self {
+        align-self: _map-align($sp-align-self);
+      }
+    }
+  }
+}
+
+@mixin flex-fixed($width: null, $height: null, $sp-width: null, $sp-height: null) {
+  flex: 0 0 auto;
+
+  @if $width {
+    width: _to-rem($width);
+  }
+
+  @if $height {
+    height: _to-rem($height);
+  }
+
+  @if $sp-width or $sp-height {
+    @include g.mq-down {
+      @if $sp-width {
+        width: _to-rem($sp-width);
+      }
+
+      @if $sp-height {
+        height: _to-rem($sp-height);
+      }
+    }
+  }
+}
+
+@mixin flex-fill($min-width-zero: true, $sp-reset: false) {
+  flex: 1 1 0%;
+
+  @if $min-width-zero {
+    min-width: 0;
+  }
+
+  @if $sp-reset {
+    @include g.mq-down {
+      flex: none;
+      width: 100%;
+    }
+  }
+}
+
+@mixin flex-push($direction: left, $sp-direction: null) {
+  @if $direction == left {
+    margin-left: auto;
+  } @else if $direction == right {
+    margin-right: auto;
+  } @else if $direction == top {
+    margin-top: auto;
+  } @else if $direction == bottom {
+    margin-bottom: auto;
+  }
+
+  @if $sp-direction {
+    @include g.mq-down {
+      margin: 0;
+
+      @if $sp-direction == left {
+        margin-left: auto;
+      } @else if $sp-direction == right {
+        margin-right: auto;
+      } @else if $sp-direction == top {
+        margin-top: auto;
+      } @else if $sp-direction == bottom {
+        margin-bottom: auto;
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+import type { SiteMeta } from "../types/site";
+import "@/assets/styles/pages/top.scss";
+import Button from "@/components/Button.astro";
+
+const meta: SiteMeta = {
+  title: "SITE NAME | Official Website",
+  ogTitle: "SITE NAME | Official Website",
+  ogType: "website",
+  description: "SITE NAMEの公式サイトです。サービス内容や最新情報、会社概要について分かりやすくご紹介しています。",
+};
+---
+
+<Layout meta={meta} pageScript="top">
+  <section class="p-section">
+    <div class="l-container">
+      <h1 id="title-home" class="c-title">TOP</h1>
+      <h2 class="c-heading">TOP — Main Page Heading</h2>
+
+      <div class="p-section__components">
+        <Button href="/" variant="primary">Top</Button>
+        <Button href="/about/" variant="secondary">About us</Button>
+        <Button href="/news/" variant="primary">News</Button>
+      </div>
+    </div>
+  </section>
+</Layout>
