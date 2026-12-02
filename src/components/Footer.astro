@@ -1,0 +1,18 @@
+---
+interface Props {
+  siteName?: string;
+}
+
+const { siteName = "Site Name" } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="l-footer">
+  <div class="l-container l-footer__inner">
+    <p class="l-footer__logo">{siteName}</p>
+    <p class="l-footer__copyright">
+      &copy; {currentYear}
+      {siteName}. All rights reserved.
+    </p>
+  </div>
+</footer>

@@ -9,7 +9,7 @@ const LEVEL_AAA_TAGS = ['wcag2aaa', 'wcag21aaa'];
 const ALL_WCAG_TAGS = [...LEVEL_A_TAGS, ...LEVEL_AA_TAGS, ...LEVEL_AAA_TAGS];
 
 // List of target routes to audit (sync with seo.spec.ts)
-const TARGET_ROUTES = ['/'];
+const TARGET_ROUTES = ['/', 'about', 'news'];
 
 interface LevelSummary {
   passed: number;

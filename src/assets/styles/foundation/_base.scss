@@ -1,0 +1,55 @@
+@use "assets/styles/global" as g;
+
+// JS から書き換えたい値・テーマ切り替えに使う値は CSS カスタムプロパティで持つ
+:root {
+  --color-primary: #{g.$color-primary};
+  --color-primary-dark: #{g.$color-primary-dark};
+  --color-accent: #{g.$color-accent};
+  --color-text: #{g.$color-text};
+  --color-text-muted: #{g.$color-text-muted};
+  --color-bg: #{g.$color-bg};
+  --color-bg-subtle: #{g.$color-bg-subtle};
+  --color-border: #{g.$color-border};
+  --color-white: #{g.$color-white};
+  --header-height: #{g.$header-height};
+  --duration: #{g.$duration};
+  --ease-out: #{g.$ease-out};
+}
+
+html:has(body[data-nav-open="true"]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+body[data-nav-open="true"] {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+body {
+  font-family: g.$font-family-base;
+  font-size: g.rem(16);
+  line-height: g.$line-height;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+a {
+  transition: color g.$duration g.$ease-out;
+
+  @include g.focus-ring;
+
+  @include g.hover {
+    color: var(--color-primary);
+  }
+}
+
+// スクロール時にヘッダー分のオフセットを確保する
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.u-visually-hidden {
+  @include g.visually-hidden;
+}

@@ -191,7 +191,7 @@ SCSS アーキテクチャは `src/assets/styles/` に集約されており、�
 ### 7.1. コーディング中のリアルタイム検証（カスタム ESLint ルール）
 
 `.astro` ファイルのマークアップ記述時、以下のルール違反があると ESLint がコード例とクイックフィックス（自動修正候補）付きで警告を表示します。
-
+- **メインビジュアル、またはページを開いたときにすぐ読み込む画像**: 重要な画像を優先して読み込むには、`<img>` に `fetchpriority="high"` を指定します。画像をすぐに読み込む必要がある場合は、`loading="eager"` を指定します。
 - **画像・アイコン**: `<img>` には `alt` 属性（装飾画像の場合は `alt="" aria-hidden="true"`）が必須です。`<svg>` には `aria-hidden="true" focusable="false"` または `role="img" aria-label="..."` の明示が必要です。
 - **ボタン・リンク**: `<button>` には `type="button"` または `type="submit"` の明示が必須です。`<a href="#">` や空リンク、非インタラクティブ要素（`<div>`・`<span>` 等）への `onClick` 付与は禁止されています。
 - **フォーム要素**: `<input>`・`<select>`・`<textarea>` には `<label for="...">` との紐付け、または `aria-label` の指定が必須です。

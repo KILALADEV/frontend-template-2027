@@ -1,54 +1,55 @@
 export default {
   meta: {
-    type: "suggestion",
+    type: 'suggestion',
     docs: {
       description:
-        "Strict enforcement of mandatory HTML attributes across all primary elements (CWV, SEO, Security, Mobile Engine)",
+        'Strict enforcement of mandatory HTML attributes across all primary elements (CWV, SEO, Security, Mobile Engine)',
     },
     hasSuggestions: true,
     schema: [],
   },
   create(context) {
-    const getAttr = (node, name) => node.attributes?.find((a) => a.type === "JSXAttribute" && a.name?.name === name);
+    const getAttr = (node, name) =>
+      node.attributes?.find((a) => a.type === 'JSXAttribute' && a.name?.name === name);
 
     return {
       JSXOpeningElement(node) {
         const tagName = node.name.name;
 
         // 1. <img>: Layout stability (CLS prevention), LCP vs Lazy Loading, and Async Decoding
-        if (tagName === "img") {
-          const widthAttr = getAttr(node, "width");
-          const heightAttr = getAttr(node, "height");
-          const loadingAttr = getAttr(node, "loading");
-          const decodingAttr = getAttr(node, "decoding");
-          const fetchPriorityAttr = getAttr(node, "fetchpriority") || getAttr(node, "fetchPriority");
+        if (tagName === 'img') {
+          const widthAttr = getAttr(node, 'width');
+          const heightAttr = getAttr(node, 'height');
+          const loadingAttr = getAttr(node, 'loading');
+          const decodingAttr = getAttr(node, 'decoding');
+          const fetchPriorityAttr =
+            getAttr(node, 'fetchpriority') || getAttr(node, 'fetchPriority');
 
           const loadingVal = loadingAttr?.value?.value;
           const fetchPriorityVal = fetchPriorityAttr?.value?.value;
-          const srcVal = getAttr(node, "src")?.value?.value || "";
-          const classVal = getAttr(node, "class")?.value?.value || getAttr(node, "className")?.value?.value || "";
+          const srcVal = getAttr(node, 'src')?.value?.value || '';
+          const classVal =
+            getAttr(node, 'class')?.value?.value || getAttr(node, 'className')?.value?.value || '';
 
           // Kiểm tra xem thẻ <img> có nằm trong <header> hoặc <nav> không
           let isInsideTopLandmark = false;
           let curr = node.parent;
           while (curr) {
             const pName = curr.openingElement?.name?.name;
-            if (pName === "header" || pName === "nav") {
+            if (pName === 'header' || pName === 'nav') {
               isInsideTopLandmark = true;
               break;
             }
             curr = curr.parent;
           }
 
-          // Nhận diện ảnh load ban đầu (Above-the-fold / LCP)
           const isAboveFold =
-            fetchPriorityVal === "high" ||
-            loadingVal === "eager" ||
+            fetchPriorityVal === 'high' ||
+            loadingVal === 'eager' ||
             isInsideTopLandmark ||
             /(^|[-_/])(mv|hero|keyvisual|kv|logo)([-_/.]|$)/i.test(`${srcVal} ${classVal}`);
 
-          // Cảnh báo xung đột nghiêm trọng: Ảnh LCP ưu tiên cao nhưng lại để loading="lazy"
-          if (fetchPriorityVal === "high" && loadingVal === "lazy") {
+          if (fetchPriorityVal === 'high' && loadingVal === 'lazy') {
             context.report({
               node,
               message: `[HTML Performance]: Do not use loading="lazy" with fetchpriority="high" on LCP images; it delays initial rendering.`,
@@ -63,11 +64,10 @@ export default {
           }
 
           const missing = [];
-          if (!widthAttr) missing.push("width");
-          if (!heightAttr) missing.push("height");
+          if (!widthAttr) missing.push('width');
+          if (!heightAttr) missing.push('height');
           if (!decodingAttr) missing.push('decoding="async"');
 
-          // Chỉ bắt buộc loading="lazy" nếu KHÔNG phải ảnh load ban đầu
           if (!isAboveFold && !loadingAttr) {
             missing.push('loading="lazy"');
           }
@@ -79,7 +79,7 @@ export default {
 
             context.report({
               node,
-              message: `[HTML Quality]: <img> is missing essential performance attributes: ${missing.join(", ")}.
+              message: `[HTML Quality]: <img> is missing essential performance attributes: ${missing.join(', ')}.
 👉 Standard Core Web Vitals pattern:
    ${
      isAboveFold
@@ -93,7 +93,8 @@ export default {
                 },
                 {
                   desc: `Insert placeholder width="400" height="300" ${suggestAttrs}`,
-                  fix: (fixer) => fixer.insertTextAfter(node.name, ` width="400" height="300" ${suggestAttrs}`),
+                  fix: (fixer) =>
+                    fixer.insertTextAfter(node.name, ` width="400" height="300" ${suggestAttrs}`),
                 },
               ],
             });
@@ -101,11 +102,11 @@ export default {
         }
 
         // 2. <a>: Reverse tabnabbing vulnerability prevention for external tabs
-        if (tagName === "a") {
-          const target = getAttr(node, "target")?.value?.value;
-          const rel = getAttr(node, "rel")?.value?.value;
+        if (tagName === 'a') {
+          const target = getAttr(node, 'target')?.value?.value;
+          const rel = getAttr(node, 'rel')?.value?.value;
 
-          if (target === "_blank" && (!rel || !rel.includes("noopener"))) {
+          if (target === '_blank' && (!rel || !rel.includes('noopener'))) {
             context.report({
               node,
               message: `[HTML Security]: <a> with target="_blank" must include rel="noopener noreferrer" to prevent reverse tabnabbing attacks.
@@ -122,8 +123,8 @@ export default {
         }
 
         // 3. <button>: Explicit button type declaration (prevent unintended form submissions)
-        if (tagName === "button") {
-          const typeAttr = getAttr(node, "type");
+        if (tagName === 'button') {
+          const typeAttr = getAttr(node, 'type');
           if (!typeAttr) {
             context.report({
               node,
@@ -146,16 +147,16 @@ export default {
         }
 
         // 4. <iframe>: Lazy loading + layout dimensions
-        if (tagName === "iframe") {
+        if (tagName === 'iframe') {
           const missing = [];
-          if (!getAttr(node, "loading")) missing.push('loading="lazy"');
-          if (!getAttr(node, "width")) missing.push("width");
-          if (!getAttr(node, "height")) missing.push("height");
+          if (!getAttr(node, 'loading')) missing.push('loading="lazy"');
+          if (!getAttr(node, 'width')) missing.push('width');
+          if (!getAttr(node, 'height')) missing.push('height');
 
           if (missing.length > 0) {
             context.report({
               node,
-              message: `[HTML Performance]: <iframe> is missing performance attributes: ${missing.join(", ")}.
+              message: `[HTML Performance]: <iframe> is missing performance attributes: ${missing.join(', ')}.
 👉 Standard pattern:
    <iframe src="..." title="..." width="600" height="450" loading="lazy"></iframe>`,
               suggest: [
@@ -169,11 +170,11 @@ export default {
         }
 
         // 5. <video>: Autoplay engine compatibility (iOS Safari requires playsinline + muted)
-        if (tagName === "video") {
-          const hasAutoplay = getAttr(node, "autoplay");
-          const hasMuted = getAttr(node, "muted");
-          const hasPlaysInline = getAttr(node, "playsinline") || getAttr(node, "playsInline");
-          const hasPreload = getAttr(node, "preload");
+        if (tagName === 'video') {
+          const hasAutoplay = getAttr(node, 'autoplay');
+          const hasMuted = getAttr(node, 'muted');
+          const hasPlaysInline = getAttr(node, 'playsinline') || getAttr(node, 'playsInline');
+          const hasPreload = getAttr(node, 'preload');
 
           if (hasAutoplay && (!hasMuted || !hasPlaysInline)) {
             context.report({
@@ -184,7 +185,8 @@ export default {
               suggest: [
                 {
                   desc: 'Insert muted playsinline preload="metadata"',
-                  fix: (fixer) => fixer.insertTextAfter(node.name, ' muted playsinline preload="metadata"'),
+                  fix: (fixer) =>
+                    fixer.insertTextAfter(node.name, ' muted playsinline preload="metadata"'),
                 },
               ],
             });
@@ -205,8 +207,8 @@ export default {
         }
 
         // 6. <audio>: Explicit preload attribute
-        if (tagName === "audio") {
-          const hasPreload = getAttr(node, "preload");
+        if (tagName === 'audio') {
+          const hasPreload = getAttr(node, 'preload');
           if (!hasPreload) {
             context.report({
               node,
@@ -224,8 +226,8 @@ export default {
         }
 
         // 7. <form>: Explicit method attribute
-        if (tagName === "form") {
-          const method = getAttr(node, "method");
+        if (tagName === 'form') {
+          const method = getAttr(node, 'method');
           if (!method) {
             context.report({
               node,
@@ -247,8 +249,8 @@ export default {
         }
 
         // 8. <input>: Explicit type and autocomplete
-        if (tagName === "input") {
-          const type = getAttr(node, "type");
+        if (tagName === 'input') {
+          const type = getAttr(node, 'type');
           const typeVal = type?.value?.value;
 
           if (!type) {
@@ -264,19 +266,22 @@ export default {
                 },
               ],
             });
-          } else if (["text", "email", "tel", "password"].includes(typeVal)) {
-            const hasAutocomplete = getAttr(node, "autocomplete");
+          } else if (['text', 'email', 'tel', 'password'].includes(typeVal)) {
+            const hasAutocomplete = getAttr(node, 'autocomplete');
             if (!hasAutocomplete) {
               context.report({
                 node,
                 message: `[HTML Quality]: <input type="${typeVal}"> should include an 'autocomplete' attribute for user autofill convenience and WCAG AAA conformance.
 👉 Standard pattern:
-   <input type="${typeVal}" autocomplete="${typeVal === "text" ? "name" : typeVal}" />`,
+   <input type="${typeVal}" autocomplete="${typeVal === 'text' ? 'name' : typeVal}" />`,
                 suggest: [
                   {
-                    desc: `Insert autocomplete="${typeVal === "text" ? "on" : typeVal}"`,
+                    desc: `Insert autocomplete="${typeVal === 'text' ? 'on' : typeVal}"`,
                     fix: (fixer) =>
-                      fixer.insertTextAfter(node.name, ` autocomplete="${typeVal === "text" ? "on" : typeVal}"`),
+                      fixer.insertTextAfter(
+                        node.name,
+                        ` autocomplete="${typeVal === 'text' ? 'on' : typeVal}"`,
+                      ),
                   },
                 ],
               });
@@ -285,9 +290,9 @@ export default {
         }
 
         // 9. <textarea>: Required rows and cols (or layout dimensions)
-        if (tagName === "textarea") {
-          const hasRows = getAttr(node, "rows");
-          const hasName = getAttr(node, "name");
+        if (tagName === 'textarea') {
+          const hasRows = getAttr(node, 'rows');
+          const hasName = getAttr(node, 'name');
 
           if (!hasRows || !hasName) {
             context.report({
@@ -306,19 +311,21 @@ export default {
         }
 
         // 10. <source>: Missing type attribute on media sources & width/height on <picture> sources
-        if (tagName === "source") {
-          const typeAttr = getAttr(node, "type");
-          const typeVal = typeAttr?.value?.value || "";
+        if (tagName === 'source') {
+          const typeAttr = getAttr(node, 'type');
+          const typeVal = typeAttr?.value?.value || '';
           const parentTag = node.parent?.openingElement?.name?.name;
           const isImageSource =
-            parentTag === "picture" || Boolean(getAttr(node, "srcset")) || typeVal.startsWith("image/");
+            parentTag === 'picture' ||
+            Boolean(getAttr(node, 'srcset')) ||
+            typeVal.startsWith('image/');
 
           const missing = [];
-          if (!typeAttr) missing.push("type");
+          if (!typeAttr) missing.push('type');
 
           if (isImageSource) {
-            if (!getAttr(node, "width")) missing.push("width");
-            if (!getAttr(node, "height")) missing.push("height");
+            if (!getAttr(node, 'width')) missing.push('width');
+            if (!getAttr(node, 'height')) missing.push('height');
           }
 
           if (missing.length > 0) {
@@ -337,13 +344,13 @@ export default {
               );
             }
 
-            if (isImageSource && (!getAttr(node, "width") || !getAttr(node, "height"))) {
+            if (isImageSource && (!getAttr(node, 'width') || !getAttr(node, 'height'))) {
               const missingDims = [
-                !getAttr(node, "width") ? 'width="1440"' : "",
-                !getAttr(node, "height") ? 'height="647"' : "",
+                !getAttr(node, 'width') ? 'width="1440"' : '',
+                !getAttr(node, 'height') ? 'height="647"' : '',
               ]
                 .filter(Boolean)
-                .join(" ");
+                .join(' ');
 
               suggestions.push({
                 desc: `Insert ${missingDims}`,
@@ -353,7 +360,7 @@ export default {
 
             context.report({
               node,
-              message: `[HTML Performance]: <source> is missing essential attributes: ${missing.join(", ")}.
+              message: `[HTML Performance]: <source> is missing essential attributes: ${missing.join(', ')}.
 👉 Standard pattern:
    <picture>
      <source media="(min-width: 769px)" srcset="image-pc.webp" type="image/webp" width="1440" height="647" />
@@ -365,22 +372,26 @@ export default {
         }
 
         // 11. <track>: Captions must declare kind, srclang, and label
-        if (tagName === "track") {
+        if (tagName === 'track') {
           const missing = [];
-          if (!getAttr(node, "kind")) missing.push("kind");
-          if (!getAttr(node, "srclang")) missing.push("srclang");
-          if (!getAttr(node, "label")) missing.push("label");
+          if (!getAttr(node, 'kind')) missing.push('kind');
+          if (!getAttr(node, 'srclang')) missing.push('srclang');
+          if (!getAttr(node, 'label')) missing.push('label');
 
           if (missing.length > 0) {
             context.report({
               node,
-              message: `[HTML A11y]: <track> is missing mandatory caption attributes: ${missing.join(", ")}.
+              message: `[HTML A11y]: <track> is missing mandatory caption attributes: ${missing.join(', ')}.
 👉 Standard pattern:
    <track kind="captions" src="subtitles.vtt" srclang="en" label="English" default />`,
               suggest: [
                 {
                   desc: 'Insert kind="captions" srclang="en" label="English"',
-                  fix: (fixer) => fixer.insertTextAfter(node.name, ' kind="captions" srclang="en" label="English"'),
+                  fix: (fixer) =>
+                    fixer.insertTextAfter(
+                      node.name,
+                      ' kind="captions" srclang="en" label="English"',
+                    ),
                 },
               ],
             });
@@ -388,8 +399,8 @@ export default {
         }
 
         // 12. <th>: Header cells in <table> must declare scope
-        if (tagName === "th") {
-          const scopeAttr = getAttr(node, "scope");
+        if (tagName === 'th') {
+          const scopeAttr = getAttr(node, 'scope');
           if (!scopeAttr) {
             context.report({
               node,
@@ -411,8 +422,8 @@ export default {
         }
 
         // 13. <dialog>: Modal attributes
-        if (tagName === "dialog") {
-          const hasAriaModal = getAttr(node, "aria-modal");
+        if (tagName === 'dialog') {
+          const hasAriaModal = getAttr(node, 'aria-modal');
           if (!hasAriaModal) {
             context.report({
               node,

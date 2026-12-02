@@ -92,11 +92,11 @@ const rewriteCssLinksInHtml = (dir, rootOutDir = dir) => {
 
       // Collect common.css + every page SCSS imported in the .astro file
       const pageCssList = getPageCssNamesFromAstroSource(relHtmlPath);
-      const cssTags = ['<link rel="stylesheet" href="/assets/css/common.css">'];
+      const cssTags = ['<link rel="stylesheet" href="assets/css/common.css">'];
 
       for (const cssName of pageCssList) {
         if (styleEntries[cssName] && cssName !== 'common') {
-          cssTags.push(`<link rel="stylesheet" href="/assets/css/${cssName}.css">`);
+          cssTags.push(`<link rel="stylesheet" href="assets/css/${cssName}.css">`);
         }
       }
 
@@ -173,22 +173,19 @@ const optimizeImagesInDir = async (dir, rootOutDir = dir) => {
       );
     }
 
-    if (['.jpg', '.jpeg', '.png'].includes(ext)) {
-      const webpPath = fullPath.replace(/\.(jpe?g|png)$/i, '.webp');
-      const webpRelPath = relPath.replace(/\.(jpe?g|png)$/i, '.webp');
+    // if ([".jpg", ".jpeg", ".png"].includes(ext)) {
+    //   const webpPath = fullPath.replace(/\.(jpe?g|png)$/i, ".webp");
+    //   const webpRelPath = relPath.replace(/\.(jpe?g|png)$/i, ".webp");
 
-      if (!fs.existsSync(webpPath)) {
-        const webpBuffer = await sharp(inputBuffer).webp({ quality: 80 }).toBuffer();
-        fs.writeFileSync(webpPath, webpBuffer);
-        const webpSavedPercent = (
-          ((inputBuffer.length - webpBuffer.length) / inputBuffer.length) *
-          100
-        ).toFixed(1);
-        console.log(
-          `\x1b[35m+ WebP\x1b[0m assets/images/${webpRelPath}: \x1b[36m${formatKB(webpBuffer.length)}\x1b[0m (-${webpSavedPercent}% vs original)`,
-        );
-      }
-    }
+    //   if (!fs.existsSync(webpPath)) {
+    //     const webpBuffer = await sharp(inputBuffer).webp({ quality: 80 }).toBuffer();
+    //     fs.writeFileSync(webpPath, webpBuffer);
+    //     const webpSavedPercent = (((inputBuffer.length - webpBuffer.length) / inputBuffer.length) * 100).toFixed(1);
+    //     console.log(
+    //       `\x1b[35m+ WebP\x1b[0m assets/images/${webpRelPath}: \x1b[36m${formatKB(webpBuffer.length)}\x1b[0m (-${webpSavedPercent}% vs original)`,
+    //     );
+    //   }
+    // }
   }
 };
 

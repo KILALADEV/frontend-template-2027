@@ -1,0 +1,25 @@
+---
+import type { SiteMeta } from "../types/site";
+import Head from "../layouts/Head.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  meta: SiteMeta;
+  pageScript?: string;
+}
+
+const { meta, pageScript } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+  <Head {...meta} pageScript={pageScript} />
+  <body>
+    <Header />
+    <main class="l-main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

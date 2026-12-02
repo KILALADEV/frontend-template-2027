@@ -56,7 +56,7 @@
 
   // --- Per-Language Configurations & Formatter Mapping ---
   "[astro]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "biomejs.biome",
     "editor.quickSuggestions": {
       "other": true,
       "comments": false,
@@ -102,16 +102,6 @@
   "biome.enabled": true,
 
   // --- CSpell Custom Vocabulary ---
-  "cSpell.words": [
-    "activedescendant",
-    "tabindex",
-    "biomejs",
-    "stylelint",
-    "srclang",
-    "playsinline"
-  ],
-  "cSpell.ignorePaths": [
-    "package.json",
-    "pnpm-lock.yaml"
-  ]
+  "cSpell.words": ["activedescendant", "tabindex", "biomejs", "stylelint", "srclang", "playsinline"],
+  "cSpell.ignorePaths": ["package.json", "pnpm-lock.yaml"]
 }

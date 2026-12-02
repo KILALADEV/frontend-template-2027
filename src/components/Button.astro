@@ -1,0 +1,131 @@
+---
+export interface Props {
+  /** Renders an <a> element when provided; otherwise renders a <button> */
+  href?: string;
+  /** Explicit button type attribute (defaults to "button") */
+  type?: "button" | "submit" | "reset";
+  /** Visual style variant (BEM modifier) */
+  variant?: "primary" | "secondary" | "outline" | "close";
+  /** Icon-only mode (requires ariaLabel to satisfy WCAG AAA) */
+  iconOnly?: boolean;
+  /** Disables user interaction */
+  disabled?: boolean;
+  /** Displays loading state and marks element as aria-busy */
+  loading?: boolean;
+  /** Anchor target behavior (applicable only when href is provided) */
+  target?: "_self" | "_blank";
+  /** Accessible label for screen readers (required when iconOnly is true) */
+  ariaLabel?: string;
+  /** Additional external BEM or utility classes */
+  class?: string;
+  /** Element ID */
+  id?: string;
+  /** Additional HTML, ARIA, or data-* attributes */
+  attrs?: Record<string, string | number | boolean | undefined>;
+}
+
+const {
+  href,
+  type = "button",
+  variant = "primary",
+  iconOnly = false,
+  disabled = false,
+  loading = false,
+  target = "_self",
+  ariaLabel,
+  class: className = "",
+  id,
+  attrs = {},
+} = Astro.props;
+
+const isLink = typeof href === "string" && href.length > 0;
+const isDisabled = disabled || loading;
+
+// Enforce accessible label at build/dev time when using icon-only mode
+if (iconOnly && !ariaLabel) {
+  throw new Error("[Button.astro A11y Error]: `ariaLabel` is required when `iconOnly={true}` to satisfy WCAG AAA.");
+}
+
+// Block placeholder or unsafe JavaScript hrefs at component level
+if (isLink && (href === "#" || href.trim().toLowerCase().startsWith("javascript:"))) {
+  throw new Error(
+    `[Button.astro A11y Error]: Invalid href="${href}". Omit \`href\` to render a semantic <button type="button">.`,
+  );
+}
+
+const classes = [
+  "c-button",
+  `c-button--${variant}`,
+  iconOnly && "c-button--icon-only",
+  isDisabled && "is-disabled",
+  loading && "is-loading",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+
+const linkRel = isLink && target === "_blank" ? "noopener noreferrer" : undefined;
+---
+
+{
+  isLink ? (
+    <a
+      id={id}
+      href={isDisabled ? undefined : href}
+      class={classes}
+      target={target}
+      rel={linkRel}
+      aria-label={ariaLabel}
+      aria-disabled={isDisabled ? "true" : undefined}
+      aria-busy={loading ? "true" : undefined}
+      tabindex={isDisabled ? -1 : undefined}
+      {...attrs}
+    >
+      {Astro.slots.has("icon-left") && (
+        <span class="c-button__icon c-button__icon--left" aria-hidden="true">
+          <slot name="icon-left" />
+        </span>
+      )}
+      {!iconOnly && (
+        <span class="c-button__label">
+          <slot />
+        </span>
+      )}
+      {iconOnly && <slot />}
+      {Astro.slots.has("icon-right") && (
+        <span class="c-button__icon c-button__icon--right" aria-hidden="true">
+          <slot name="icon-right" />
+        </span>
+      )}
+    </a>
+  ) : (
+    <button
+      id={id}
+      type={type}
+      class={classes}
+      disabled={isDisabled}
+      aria-label={ariaLabel}
+      aria-disabled={isDisabled ? "true" : undefined}
+      aria-busy={loading ? "true" : undefined}
+      {...attrs}
+    >
+      {loading && <span class="c-button__spinner" aria-hidden="true" />}
+      {!loading && Astro.slots.has("icon-left") && (
+        <span class="c-button__icon c-button__icon--left" aria-hidden="true">
+          <slot name="icon-left" />
+        </span>
+      )}
+      {!iconOnly && (
+        <span class="c-button__label">
+          <slot />
+        </span>
+      )}
+      {iconOnly && <slot />}
+      {!loading && Astro.slots.has("icon-right") && (
+        <span class="c-button__icon c-button__icon--right" aria-hidden="true">
+          <slot name="icon-right" />
+        </span>
+      )}
+    </button>
+  )
+}

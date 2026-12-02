@@ -1,0 +1,31 @@
+@use "sass:map";
+@use "sass:math";
+@use "variables" as v;
+
+/// px を rem に変換する
+/// @example  font-size: g.rem(24);  // => 1.5rem
+@function rem($px, $base: v.$font-size-base) {
+  $value: $px;
+
+  @if math.is-unitless($value) {
+    $value: $value * 1px;
+  }
+
+  @return math.div($value, $base) * 1rem;
+}
+
+/// z-index マップから値を取り出す
+/// @example  z-index: g.z('header');
+@function z($key) {
+  @if not map.has-key(v.$z-index, $key) {
+    @error '$z-index に `#{$key}` は定義されていません。';
+  }
+
+  @return map.get(v.$z-index, $key);
+}
+
+/// ビューポート幅に対する割合（vw）へ変換する
+/// @example  font-size: g.vw(32, 375);  // SP デザイン幅 375px の 32px
+@function vw($px, $viewport: 375) {
+  @return math.div($px, $viewport) * 100vw;
+}

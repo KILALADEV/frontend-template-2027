@@ -1,0 +1,246 @@
+// ==========================================================================
+// Complete CSS Grid Mixins System (Modern Sass @use / @forward, Stylelint Safe)
+// ==========================================================================
+@use "sass:map";
+@use "sass:meta";
+
+// Helper map shorthand sang giá trị CSS Alignment chuẩn
+@function _map-grid-align($value) {
+  $map: (
+    "start": start,
+    "end": end,
+    "center": center,
+    "stretch": stretch,
+    "between": space-between,
+    "around": space-around,
+    "evenly": space-evenly,
+    "baseline": baseline,
+  );
+
+  @if map.has-key($map, $value) {
+    @return map.get($map, $value);
+  }
+
+  @return $value;
+}
+
+// --------------------------------------------------------------------------
+// 1. Core Grid Container Mixin (Phủ toàn bộ thuộc tính Grid Container)
+// --------------------------------------------------------------------------
+// @param {Number|String|List} $cols - Số cột (vd: 3) hoặc template (vd: 1fr 2fr, repeat(4, 1fr))
+// @param {Number|String|List} $rows - Số hàng (vd: 2) hoặc template (vd: auto 1fr auto)
+// @param {Length} $gap              - Khoảng cách chung
+// @param {Length} $row-gap          - Khoảng cách hàng
+// @param {Length} $col-gap          - Khoảng cách cột
+// @param {String} $justify-items    - Căn ngang item bên trong ô (start, end, center, stretch)
+// @param {String} $align-items      - Căn dọc item bên trong ô (start, end, center, stretch)
+// @param {String} $justify-content  - Căn toàn bộ lưới theo chiều ngang
+// @param {String} $align-content    - Căn toàn bộ lưới theo chiều dọc
+// @param {String} $auto-flow        - Hướng chảy tự động (row, column, dense, row dense, column dense)
+// @param {String} $auto-rows        - Kích thước hàng tự sinh (vd: minmax(100px, auto))
+// @param {String} $auto-cols        - Kích thước cột tự sinh
+// @param {Boolean} $inline          - true nếu dùng inline-grid
+@mixin grid(
+  $cols: null,
+  $rows: null,
+  $gap: null,
+  $row-gap: null,
+  $col-gap: null,
+  $justify-items: null,
+  $align-items: null,
+  $justify-content: null,
+  $align-content: null,
+  $auto-flow: null,
+  $auto-rows: null,
+  $auto-cols: null,
+  $inline: false
+) {
+  @if $inline {
+    display: inline-grid;
+  } @else {
+    display: grid;
+  }
+
+  @if $cols {
+    @if meta.type-of($cols) == "number" {
+      grid-template-columns: repeat($cols, minmax(0, 1fr));
+    } @else {
+      grid-template-columns: $cols;
+    }
+  }
+
+  @if $rows {
+    @if meta.type-of($rows) == "number" {
+      grid-template-rows: repeat($rows, minmax(0, 1fr));
+    } @else {
+      grid-template-rows: $rows;
+    }
+  }
+
+  @if $auto-flow {
+    grid-auto-flow: $auto-flow;
+  }
+
+  @if $auto-rows {
+    grid-auto-rows: $auto-rows;
+  }
+
+  @if $auto-cols {
+    grid-auto-columns: $auto-cols;
+  }
+
+  @if $gap {
+    gap: $gap;
+  }
+
+  @if $row-gap {
+    row-gap: $row-gap;
+  }
+
+  @if $col-gap {
+    column-gap: $col-gap;
+  }
+
+  @if $justify-items {
+    justify-items: _map-grid-align($justify-items);
+  }
+
+  @if $align-items {
+    align-items: _map-grid-align($align-items);
+  }
+
+  @if $justify-content {
+    justify-content: _map-grid-align($justify-content);
+  }
+
+  @if $align-content {
+    align-content: _map-grid-align($align-content);
+  }
+}
+
+// --------------------------------------------------------------------------
+// 2. High-Frequency Grid Presets (Các mẫu lưới thực tế dùng nhiều nhất)
+// --------------------------------------------------------------------------
+
+// Chia N cột bằng nhau (mặc định minmax(0, 1fr) chống tràn nội dung text/img)
+@mixin grid-cols($cols, $gap: null, $row-gap: null, $col-gap: null, $align: null) {
+  @include grid($cols: $cols, $gap: $gap, $row-gap: $row-gap, $col-gap: $col-gap, $align-items: $align);
+}
+
+// Responsive Grid tự động co giãn không cần Media Query (RAM pattern: Repeat, Auto, Minmax)
+// @param {Length} $min-width - Chiều rộng tối thiểu của 1 card (vd: 280px)
+// @param {String} $mode      - 'fit' (lấp đầy khoảng trống) hoặc 'fill' (giữ cột rỗng)
+@mixin grid-auto($min-width: 280px, $gap: 24px, $mode: fit) {
+  display: grid;
+
+  @if $mode == fill {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, $min-width), 1fr));
+  } @else {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, $min-width), 1fr));
+  }
+
+  @if $gap {
+    gap: $gap;
+  }
+}
+
+// Chia 2 cột tỷ lệ bất đối xứng (vd: 1fr 2fr, 320px 1fr, 40% 1fr)
+@mixin grid-split($cols: 1fr 1fr, $gap: null, $align: stretch) {
+  @include grid($cols: $cols, $gap: $gap, $align-items: $align);
+}
+
+// Căn giữa tuyệt đối phần tử con (Thay thế flex-center khi muốn giữ block behavior)
+@mixin grid-center($gap: null, $inline: false) {
+  @include grid($justify-items: center, $align-items: center, $gap: $gap, $inline: $inline);
+}
+
+// Xếp chồng nhiều phần tử lên cùng 1 ô lưới (Overlay, Hero Banner thay cho position: absolute)
+@mixin grid-stack($justify: stretch, $align: stretch) {
+  display: grid;
+  place-items: _map-grid-align($align) _map-grid-align($justify);
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+// Subgrid (Kế thừa trực tiếp đường lưới từ phần tử cha - chuẩn Card alignment)
+@mixin subgrid($axis: rows, $gap: null) {
+  display: grid;
+
+  @if $axis == rows {
+    grid-template-rows: subgrid;
+  } @else if $axis == cols {
+    grid-template-columns: subgrid;
+  } @else if $axis == both {
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+  }
+
+  @if $gap {
+    gap: $gap;
+  }
+}
+
+// --------------------------------------------------------------------------
+// 3. Grid Child / Item Helpers (Gộp ô, đặt vị trí, căn chỉnh item con)
+// --------------------------------------------------------------------------
+
+// Đặt vị trí & gộp cột/hàng cho phần tử con
+// @param {Number|String} $col-start - Vị trí bắt đầu cột hoặc span (vd: 1, span 2, 1 / 3)
+// @param {Number|String} $col-end   - Vị trí kết thúc cột (tùy chọn)
+// @param {Number|String} $row-start - Vị trí bắt đầu hàng hoặc span (vd: 1, span 2)
+// @param {Number|String} $row-end   - Vị trí kết thúc hàng (tùy chọn)
+@mixin grid-item(
+  $col-start: null,
+  $col-end: null,
+  $row-start: null,
+  $row-end: null,
+  $area: null,
+  $justify-self: null,
+  $align-self: null,
+  $order: null
+) {
+  @if $area {
+    grid-area: $area;
+  }
+
+  @if $col-start and $col-end {
+    grid-column: #{$col-start} / #{$col-end};
+  } @else if $col-start {
+    grid-column: $col-start;
+  }
+
+  @if $row-start and $row-end {
+    grid-row: #{$row-start} / #{$row-end};
+  } @else if $row-start {
+    grid-row: $row-start;
+  }
+
+  @if $order {
+    order: $order;
+  }
+
+  @if $justify-self {
+    justify-self: _map-grid-align($justify-self);
+  }
+
+  @if $align-self {
+    align-self: _map-grid-align($align-self);
+  }
+}
+
+// Gộp N cột nhanh (vd: @include g.grid-span(2) hoặc @include g.grid-span(full))
+@mixin grid-span($cols: full, $rows: null) {
+  @if $cols == full {
+    grid-column: 1 / -1;
+  } @else if $cols {
+    grid-column: span $cols;
+  }
+
+  @if $rows == full {
+    grid-row: 1 / -1;
+  } @else if $rows {
+    grid-row: span $rows;
+  }
+}

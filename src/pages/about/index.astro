@@ -1,0 +1,28 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import type { SiteMeta } from "@/types/site";
+import "@/assets/styles/pages/about.scss";
+import Button from "@/components/Button.astro";
+
+const meta: SiteMeta = {
+  title: "ABOUT | SITE NAME",
+  ogTitle: "ABOUT | SITE NAME",
+  ogType: "website",
+  description: "SITE NAME",
+};
+---
+
+<Layout meta={meta} pageScript="page/about">
+  <section class="p-section">
+    <div class="l-container">
+      <h1 class="c-title">ABOUT US</h1>
+      <h2 class="c-heading">ABOUT US — Main Page Heading</h2>
+
+      <div class="p-section__components">
+        <Button href="/" variant="primary">Top</Button>
+        <Button href="/about/" variant="secondary">About us</Button>
+        <Button href="/news" variant="primary">News</Button>
+      </div>
+    </div>
+  </section>
+</Layout>

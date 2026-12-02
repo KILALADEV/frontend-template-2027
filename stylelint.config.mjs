@@ -30,7 +30,6 @@ export default {
     // 空ソースはビルド途中に発生しうるので許容
     'no-empty-source': null,
 
-    // Hỗ trợ cú pháp CSS Nesting tiêu chuẩn (giới hạn sâu tối đa 3 cấp)
     'max-nesting-depth': [
       3,
       {

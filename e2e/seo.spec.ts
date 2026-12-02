@@ -14,7 +14,7 @@ interface SeoCheckResult {
   critical: boolean;
 }
 
-const TARGET_ROUTES = ['/'];
+const TARGET_ROUTES = ['/', 'about', 'news'];
 
 /**
  * Formats SEO & Semantic evaluation metrics and issues into a clean terminal report.

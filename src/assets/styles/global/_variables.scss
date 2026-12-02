@@ -1,0 +1,77 @@
+// ---------------------------------------------
+// Breakpoints（min-width 基準 / モバイルファースト）
+// ---------------------------------------------
+$breakpoints: (
+  "sm": 480px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1280px,
+) !default;
+
+// ---------------------------------------------
+// Color
+// 行政書士法人チェスター LP のデザイントークン（Figma より抽出）
+// ---------------------------------------------
+// 基調となる紺（大手感・きちんと感）
+$color-primary: #051b31 !default;
+$color-primary-dark: #0a1f44 !default;
+$color-navy: #1b2a4a !default;
+
+// アクセントのゴールド（信頼感・品格）
+$color-accent: #ae915a !default;
+$color-accent-bright: #c39238 !default;
+
+// 文字
+$color-text: #333 !default;
+$color-text-muted: #4d4d4d !default;
+$color-black: #1a2533 !default;
+$color-white: #fff !default;
+
+// 背景
+$color-bg: #eaf1fb !default;
+$color-bg-subtle: #f4f8ff !default;
+$color-bg-card: #e5ebf9 !default;
+$color-bg-cream: #e7dfce !default;
+
+// 境界・弱い青
+$color-border: #d4dae2 !default;
+$color-muted-blue: #57728d !default;
+
+// 汎用グレー（_home.scss 等で使用）
+$color-gray: #999 !default;
+$color-gray2: #ccc !default;
+$color-dark-gray: #333 !default;
+$color-light-gray: #f5f5f5 !default;
+$color-dark-blue: #fff !default;
+
+// ---------------------------------------------
+// Typography
+// ---------------------------------------------
+$font-family-base: "Noto Sans JP", "Helvetica Neue", arial, meiryo, sans-serif !default;
+$font-family-serif: "Zen Old Mincho", "Noto Serif JP", serif !default;
+$font-family-en: "Roboto", "Inter", "Helvetica Neue", arial, sans-serif !default;
+$font-size-base: 16px !default;
+$line-height: 1.5 !default;
+
+// ---------------------------------------------
+// Layout
+// ---------------------------------------------
+$container-max: 1000px !default;
+$container-padding: 24px !default;
+$header-height: 64px !default;
+
+// ---------------------------------------------
+// z-index（数値の直書きを避ける）
+// ---------------------------------------------
+$z-index: (
+  "base": 0,
+  "header": 100,
+  "nav": 200,
+  "modal": 300,
+) !default;
+
+// ---------------------------------------------
+// Easing / Duration
+// ---------------------------------------------
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1) !default;
+$duration: 0.3s !default;

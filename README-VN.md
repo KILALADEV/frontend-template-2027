@@ -189,7 +189,7 @@ Hệ thống SCSS nằm trong `src/assets/styles/` và tuân thủ chặt chẽ 
 ### 7.1. Kiểm tra tự động ngay khi code (ESLint Custom Rules)
 
 Khi viết markup trong `.astro`, ESLint sẽ tự động cảnh báo kèm ví dụ sửa lỗi (Quick Fix) nếu vi phạm:
-
+- **Hình ảnh Main Visual hoặc hình ảnh cần tải ngay khi mở trang**: `<img>` dùng `fetchpriority="high"` để ưu tiên tải ảnh quan trọng. Dùng `loading="eager"` khi ảnh cần được tải ngay.
 - **Hình ảnh & Icon**: `<img>` bắt buộc có `alt` (hoặc `alt="" aria-hidden="true"` nếu trang trí); `<svg>` bắt buộc có `aria-hidden="true" focusable="false"` hoặc `role="img" aria-label="..."`.
 - **Nút bấm & Liên kết**: `<button>` bắt buộc khai báo rõ `type="button"` hoặc `type="submit"`; cấm `<a href="#">` hoặc liên kết rỗng; cấm gắn `onClick` lên thẻ tĩnh (`<div>`, `<span>`).
 - **Form**: `<input>`, `<select>`, `<textarea>` bắt buộc liên kết `<label for="...">` hoặc có `aria-label`.

@@ -26,12 +26,13 @@
     "test:a11y": "playwright test e2e/a11y.spec.ts",
     "test:seo": "playwright test e2e/seo.spec.ts",
     "test:audit": "astro build && playwright test",
-    "check": "playwright install && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:audit",
+    "check": "pnpm fix:js && pnpm fix:css && pnpm format && playwright install && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:audit",
     "setup:extensions": "node -e \"const fs=require('fs'); const raw=fs.readFileSync('.vscode/extensions.json','utf8').replace(/\\/\\/.*$/gm,''); const {recommendations=[]}=JSON.parse(raw); recommendations.forEach(ext=>require('child_process').execSync('code --install-extension '+ext,{stdio:'inherit'}))\""
   },
   "dependencies": {
     "@astrojs/react": "^7.1.8",
     "astro": "^7.4.11",
+    "gsap": "^3.15.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

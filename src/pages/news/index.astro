@@ -1,0 +1,28 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import type { SiteMeta } from "@/types/site";
+import "@/assets/styles/pages/news.scss";
+import Button from "@/components/Button.astro";
+
+const meta: SiteMeta = {
+  title: "NEWS | SITE NAME",
+  ogTitle: "NEWS | SITE NAME",
+  ogType: "website",
+  description: "SITE NAME",
+};
+---
+
+<Layout meta={meta}>
+  <section class="p-section">
+    <div class="l-container">
+      <h1 class="c-title">NEWS</h1>
+      <h2 class="c-heading">NEWS — Main Page Heading</h2>
+
+      <div class="p-section__components">
+        <Button href="/" variant="primary">Top</Button>
+        <Button href="/about/" variant="secondary">About us</Button>
+        <Button href="/news" variant="primary">News</Button>
+      </div>
+    </div>
+  </section>
+</Layout>

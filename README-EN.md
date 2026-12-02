@@ -191,7 +191,7 @@ The SCSS architecture resides in `src/assets/styles/` and strictly follows **BEM
 ### 7.1. Real-Time Code Diagnostics (ESLint Custom Rules)
 
 While authoring `.astro` markup, ESLint provides real-time warnings with inline examples and quick fixes for any violations:
-
+- **Main Visual or images that need to load as soon as the page opens**: Use `fetchpriority="high"` on `<img>` to prioritize important images. Use `loading="eager"` when an image needs to load immediately.
 - **Images & Icons**: `<img>` must include an `alt` attribute (or `alt="" aria-hidden="true"` if decorative); `<svg>` must specify `aria-hidden="true" focusable="false"` or `role="img" aria-label="..."`.
 - **Buttons & Links**: `<button>` must explicitly declare `type="button"` or `type="submit"`; `<a href="#">` and empty links are prohibited; attaching `onClick` to non-interactive elements (`<div>`, `<span>`) is disallowed.
 - **Forms**: `<input>`, `<select>`, and `<textarea>` must be paired with a `<label for="...">` or provide an `aria-label`.
